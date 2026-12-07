@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple - Pricing Plans</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #100d19;
+            color: #fff;
+            min-height: 100vh;
+            padding: 65px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo {
+            color: #c084fc;
+            font-size: 15px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 46px;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #c084fc, #818cf8);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            color: #aaa2b9;
+            font-size: 15px;
+        }
+
+        /* Billing */
+
+        .billing {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 55px;
+            color: #c9c1d5;
+        }
+
+        .toggle {
+            width: 54px;
+            height: 28px;
+            background: #8b5cf6;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle::before {
+            content: "";
+            width: 22px;
+            height: 22px;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle.active::before {
+            transform: translateX(26px);
+        }
+
+        .discount {
+            color: #c084fc;
+            font-size: 12px;
+            background: #2c1c40;
+            padding: 6px 11px;
+            border-radius: 20px;
+        }
+
+        /* Cards */
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #211a2e, #171321);
+            border: 1px solid #372b49;
+            border-radius: 22px;
+            padding: 35px 28px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: #a855f7;
+            box-shadow: 0 20px 45px #8b5cf622;
+        }
+
+        .card.featured {
+            background: linear-gradient(145deg, #5b21b6, #31205c);
+            border: 1px solid #a78bfa;
+            transform: scale(1.04);
+        }
+
+        .card.featured:hover {
+            transform: scale(1.04) translateY(-10px);
+        }
+
+        .top-label {
+            color: #c4b5fd;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .featured .top-label {
+            color: #e9d5ff;
+        }
+
+        .plan {
+            font-size: 25px;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+
+        .description {
+            color: #aaa2b9;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .featured .description {
+            color: #e1d5f5;
+        }
+
+        /* Price */
+
+        .price-area {
+            margin: 28px 0;
+        }
+
+        .price {
+            font-size: 43px;
+            font-weight: bold;
+        }
+
+        .price small {
+            font-size: 14px;
+            color: #aaa2b9;
+            font-weight: normal;
+        }
+
+        .billing-note {
+            font-size: 11px;
+            color: #a99bb9;
+            margin-top: 8px;
+        }
+
+        .featured .billing-note {
+            color: #e9d5ff;
+        }
+
+        .line {
+            height: 1px;
+            background: #453750;
+            margin: 25px 0;
+        }
+
+        .featured .line {
+            background: #ffffff40;
+        }
+
+        /* Features */
+
+        ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        li {
+            font-size: 13px;
+            color: #d0c6da;
+            margin: 17px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        li span {
+            color: #c084fc;
+            font-weight: bold;
+        }
+
+        .featured li {
+            color: white;
+        }
+
+        .featured li span {
+            color: #e9d5ff;
+        }
+
+        /* Buttons */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #a855f7;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8b5cf6;
+        }
+
+        .featured button {
+            background: white;
+            color: #55218b;
+            border: none;
+        }
+
+        .featured button:hover {
+            background: #e9d5ff;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #766b83;
+            font-size: 12px;
+            margin-top: 45px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 850px) {
+            .pricing {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .card.featured {
+                transform: none;
+            }
+
+            .card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 45px 18px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">✦ NOVA SOFTWARE</div>
+
+            <h1>Plans That <span>Scale With You.</span></h1>
+
+            <p>Simple pricing. Powerful features. No hidden charges.</p>
+        </header>
+
+        <!-- Billing Toggle -->
+
+        <div class="billing">
+
+            <span>Monthly</span>
+
+            <div class="toggle" id="toggle" onclick="changeBilling()"></div>
+
+            <span>Yearly</span>
+
+            <span class="discount">SAVE 20%</span>
+
+        </div>
+
+        <div class="pricing">
+
+            <!-- Basic -->
+
+            <div class="card">
+
+                <div class="top-label">FOR INDIVIDUALS</div>
+
+                <div class="plan">Basic</div>
+
+                <p class="description">
+                    Everything you need to start your journey.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="basic">799</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="basicNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> 5 Active Projects</li>
+                    <li><span>✦</span> Basic Dashboard</li>
+                    <li><span>✦</span> 10 GB Cloud Storage</li>
+                    <li><span>✦</span> Email Support</li>
+                    <li><span>✦</span> Basic Reports</li>
+                </ul>
+
+                <button onclick="selectPlan('Basic')">
+                    Get Started →
+                </button>
+
+            </div>
+
+
+            <!-- Pro -->
+
+            <div class="card featured">
+
+                <div class="top-label">✦ MOST POPULAR</div>
+
+                <div class="plan">Professional</div>
+
+                <p class="description">
+                    Advanced tools for growing businesses and teams.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="pro">1599</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="proNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> Unlimited Projects</li>
+                    <li><span>✦</span> Advanced Dashboard</li>
+                    <li><span>✦</span> 100 GB Cloud Storage</li>
+                    <li><span>✦</span> Priority Support</li>
+                    <li><span>✦</span> Team Collaboration</li>
+                    <li><span>✦</span> Detailed Analytics</li>
+                </ul>
+
+                <button onclick="selectPlan('Professional')">
+                    Choose Professional →
+                </button>
+
+            </div>
+
+
+            <!-- Enterprise -->
+
+            <div class="card">
+
+                <div class="top-label">FOR LARGE TEAMS</div>
+
+                <div class="plan">Enterprise</div>
+
+                <p class="description">
+                    Complete solutions for advanced business needs.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="enterprise">3999</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="enterpriseNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> Unlimited Projects</li>
+                    <li><span>✦</span> Custom Dashboard</li>
+                    <li><span>✦</span> Unlimited Storage</li>
+                    <li><span>✦</span> 24/7 Premium Support</li>
+                    <li><span>✦</span> Advanced Security</li>
+                    <li><span>✦</span> Dedicated Manager</li>
+                </ul>
+
+                <button onclick="selectPlan('Enterprise')">
+                    Contact Sales →
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 NOVA SOFTWARE · Designed for better productivity.
+        </div>
+
+    </div>
+
+    <script>
+
+        let yearly = false;
+
+        function changeBilling() {
+
+            yearly = !yearly;
+
+            document.getElementById("toggle")
+                .classList.toggle("active", yearly);
+
+            if (yearly) {
+
+                document.getElementById("basic").textContent = "639";
+                document.getElementById("pro").textContent = "1,279";
+                document.getElementById("enterprise").textContent = "3,199";
+
+                document.getElementById("basicNote").textContent =
+                    "Billed annually · ₹7,668/year";
+
+                document.getElementById("proNote").textContent =
+                    "Billed annually · ₹15,348/year";
+
+                document.getElementById("enterpriseNote").textContent =
+                    "Billed annually · ₹38,388/year";
+
+            } else {
+
+                document.getElementById("basic").textContent = "799";
+                document.getElementById("pro").textContent = "1,599";
+                document.getElementById("enterprise").textContent = "3,999";
+
+                document.getElementById("basicNote").textContent =
+                    "Billed monthly";
+
+                document.getElementById("proNote").textContent =
+                    "Billed monthly";
+
+                document.getElementById("enterpriseNote").textContent =
+                    "Billed monthly";
+            }
+        }
+
+        function selectPlan(plan) {
+
+            alert("Thank you for choosing the " + plan + " plan!");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple - Pricing Plans</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #100d19;
+            color: #fff;
+            min-height: 100vh;
+            padding: 65px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo {
+            color: #c084fc;
+            font-size: 15px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 46px;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #c084fc, #818cf8);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            color: #aaa2b9;
+            font-size: 15px;
+        }
+
+        /* Billing */
+
+        .billing {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 55px;
+            color: #c9c1d5;
+        }
+
+        .toggle {
+            width: 54px;
+            height: 28px;
+            background: #8b5cf6;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle::before {
+            content: "";
+            width: 22px;
+            height: 22px;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle.active::before {
+            transform: translateX(26px);
+        }
+
+        .discount {
+            color: #c084fc;
+            font-size: 12px;
+            background: #2c1c40;
+            padding: 6px 11px;
+            border-radius: 20px;
+        }
+
+        /* Cards */
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #211a2e, #171321);
+            border: 1px solid #372b49;
+            border-radius: 22px;
+            padding: 35px 28px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: #a855f7;
+            box-shadow: 0 20px 45px #8b5cf622;
+        }
+
+        .card.featured {
+            background: linear-gradient(145deg, #5b21b6, #31205c);
+            border: 1px solid #a78bfa;
+            transform: scale(1.04);
+        }
+
+        .card.featured:hover {
+            transform: scale(1.04) translateY(-10px);
+        }
+
+        .top-label {
+            color: #c4b5fd;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .featured .top-label {
+            color: #e9d5ff;
+        }
+
+        .plan {
+            font-size: 25px;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+
+        .description {
+            color: #aaa2b9;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .featured .description {
+            color: #e1d5f5;
+        }
+
+        /* Price */
+
+        .price-area {
+            margin: 28px 0;
+        }
+
+        .price {
+            font-size: 43px;
+            font-weight: bold;
+        }
+
+        .price small {
+            font-size: 14px;
+            color: #aaa2b9;
+            font-weight: normal;
+        }
+
+        .billing-note {
+            font-size: 11px;
+            color: #a99bb9;
+            margin-top: 8px;
+        }
+
+        .featured .billing-note {
+            color: #e9d5ff;
+        }
+
+        .line {
+            height: 1px;
+            background: #453750;
+            margin: 25px 0;
+        }
+
+        .featured .line {
+            background: #ffffff40;
+        }
+
+        /* Features */
+
+        ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        li {
+            font-size: 13px;
+            color: #d0c6da;
+            margin: 17px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        li span {
+            color: #c084fc;
+            font-weight: bold;
+        }
+
+        .featured li {
+            color: white;
+        }
+
+        .featured li span {
+            color: #e9d5ff;
+        }
+
+        /* Buttons */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #a855f7;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8b5cf6;
+        }
+
+        .featured button {
+            background: white;
+            color: #55218b;
+            border: none;
+        }
+
+        .featured button:hover {
+            background: #e9d5ff;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #766b83;
+            font-size: 12px;
+            margin-top: 45px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 850px) {
+            .pricing {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .card.featured {
+                transform: none;
+            }
+
+            .card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 45px 18px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">✦ NOVA SOFTWARE</div>
+
+            <h1>Plans That <span>Scale With You.</span></h1>
+
+            <p>Simple pricing. Powerful features. No hidden charges.</p>
+        </header>
+
+        <!-- Billing Toggle -->
+
+        <div class="billing">
+
+            <span>Monthly</span>
+
+            <div class="toggle" id="toggle" onclick="changeBilling()"></div>
+
+            <span>Yearly</span>
+
+            <span class="discount">SAVE 20%</span>
+
+        </div>
+
+        <div class="pricing">
+
+            <!-- Basic -->
+
+            <div class="card">
+
+                <div class="top-label">FOR INDIVIDUALS</div>
+
+                <div class="plan">Basic</div>
+
+                <p class="description">
+                    Everything you need to start your journey.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="basic">799</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="basicNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> 5 Active Projects</li>
+                    <li><span>✦</span> Basic Dashboard</li>
+                    <li><span>✦</span> 10 GB Cloud Storage</li>
+                    <li><span>✦</span> Email Support</li>
+                    <li><span>✦</span> Basic Reports</li>
+                </ul>
+
+                <button onclick="selectPlan('Basic')">
+                    Get Started →
+                </button>
+
+            </div>
+
+
+            <!-- Pro -->
+
+            <div class="card featured">
+
+                <div class="top-label">✦ MOST POPULAR</div>
+
+                <div class="plan">Professional</div>
+
+                <p class="description">
+                    Advanced tools for growing businesses and teams.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="pro">1599</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="proNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> Unlimited Projects</li>
+                    <li><span>✦</span> Advanced Dashboard</li>
+                    <li><span>✦</span> 100 GB Cloud Storage</li>
+                    <li><span>✦</span> Priority Support</li>
+                    <li><span>✦</span> Team Collaboration</li>
+                    <li><span>✦</span> Detailed Analytics</li>
+                </ul>
+
+                <button onclick="selectPlan('Professional')">
+                    Choose Professional →
+                </button>
+
+            </div>
+
+
+            <!-- Enterprise -->
+
+            <div class="card">
+
+                <div class="top-label">FOR LARGE TEAMS</div>
+
+                <div class="plan">Enterprise</div>
+
+                <p class="description">
+                    Complete solutions for advanced business needs.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="enterprise">3999</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="enterpriseNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> Unlimited Projects</li>
+                    <li><span>✦</span> Custom Dashboard</li>
+                    <li><span>✦</span> Unlimited Storage</li>
+                    <li><span>✦</span> 24/7 Premium Support</li>
+                    <li><span>✦</span> Advanced Security</li>
+                    <li><span>✦</span> Dedicated Manager</li>
+                </ul>
+
+                <button onclick="selectPlan('Enterprise')">
+                    Contact Sales →
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 NOVA SOFTWARE · Designed for better productivity.
+        </div>
+
+    </div>
+
+    <script>
+
+        let yearly = false;
+
+        function changeBilling() {
+
+            yearly = !yearly;
+
+            document.getElementById("toggle")
+                .classList.toggle("active", yearly);
+
+            if (yearly) {
+
+                document.getElementById("basic").textContent = "639";
+                document.getElementById("pro").textContent = "1,279";
+                document.getElementById("enterprise").textContent = "3,199";
+
+                document.getElementById("basicNote").textContent =
+                    "Billed annually · ₹7,668/year";
+
+                document.getElementById("proNote").textContent =
+                    "Billed annually · ₹15,348/year";
+
+                document.getElementById("enterpriseNote").textContent =
+                    "Billed annually · ₹38,388/year";
+
+            } else {
+
+                document.getElementById("basic").textContent = "799";
+                document.getElementById("pro").textContent = "1,599";
+                document.getElementById("enterprise").textContent = "3,999";
+
+                document.getElementById("basicNote").textContent =
+                    "Billed monthly";
+
+                document.getElementById("proNote").textContent =
+                    "Billed monthly";
+
+                document.getElementById("enterpriseNote").textContent =
+                    "Billed monthly";
+            }
+        }
+
+        function selectPlan(plan) {
+
+            alert("Thank you for choosing the " + plan + " plan!");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple - Pricing Plans</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #100d19;
+            color: #fff;
+            min-height: 100vh;
+            padding: 65px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo {
+            color: #c084fc;
+            font-size: 15px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 46px;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #c084fc, #818cf8);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            color: #aaa2b9;
+            font-size: 15px;
+        }
+
+        /* Billing */
+
+        .billing {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 55px;
+            color: #c9c1d5;
+        }
+
+        .toggle {
+            width: 54px;
+            height: 28px;
+            background: #8b5cf6;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle::before {
+            content: "";
+            width: 22px;
+            height: 22px;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle.active::before {
+            transform: translateX(26px);
+        }
+
+        .discount {
+            color: #c084fc;
+            font-size: 12px;
+            background: #2c1c40;
+            padding: 6px 11px;
+            border-radius: 20px;
+        }
+
+        /* Cards */
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #211a2e, #171321);
+            border: 1px solid #372b49;
+            border-radius: 22px;
+            padding: 35px 28px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: #a855f7;
+            box-shadow: 0 20px 45px #8b5cf622;
+        }
+
+        .card.featured {
+            background: linear-gradient(145deg, #5b21b6, #31205c);
+            border: 1px solid #a78bfa;
+            transform: scale(1.04);
+        }
+
+        .card.featured:hover {
+            transform: scale(1.04) translateY(-10px);
+        }
+
+        .top-label {
+            color: #c4b5fd;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .featured .top-label {
+            color: #e9d5ff;
+        }
+
+        .plan {
+            font-size: 25px;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+
+        .description {
+            color: #aaa2b9;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .featured .description {
+            color: #e1d5f5;
+        }
+
+        /* Price */
+
+        .price-area {
+            margin: 28px 0;
+        }
+
+        .price {
+            font-size: 43px;
+            font-weight: bold;
+        }
+
+        .price small {
+            font-size: 14px;
+            color: #aaa2b9;
+            font-weight: normal;
+        }
+
+        .billing-note {
+            font-size: 11px;
+            color: #a99bb9;
+            margin-top: 8px;
+        }
+
+        .featured .billing-note {
+            color: #e9d5ff;
+        }
+
+        .line {
+            height: 1px;
+            background: #453750;
+            margin: 25px 0;
+        }
+
+        .featured .line {
+            background: #ffffff40;
+        }
+
+        /* Features */
+
+        ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        li {
+            font-size: 13px;
+            color: #d0c6da;
+            margin: 17px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        li span {
+            color: #c084fc;
+            font-weight: bold;
+        }
+
+        .featured li {
+            color: white;
+        }
+
+        .featured li span {
+            color: #e9d5ff;
+        }
+
+        /* Buttons */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #a855f7;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8b5cf6;
+        }
+
+        .featured button {
+            background: white;
+            color: #55218b;
+            border: none;
+        }
+
+        .featured button:hover {
+            background: #e9d5ff;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #766b83;
+            font-size: 12px;
+            margin-top: 45px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 850px) {
+            .pricing {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .card.featured {
+                transform: none;
+            }
+
+            .card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 45px 18px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">✦ NOVA SOFTWARE</div>
+
+            <h1>Plans That <span>Scale With You.</span></h1>
+
+            <p>Simple pricing. Powerful features. No hidden charges.</p>
+        </header>
+
+        <!-- Billing Toggle -->
+
+        <div class="billing">
+
+            <span>Monthly</span>
+
+            <div class="toggle" id="toggle" onclick="changeBilling()"></div>
+
+            <span>Yearly</span>
+
+            <span class="discount">SAVE 20%</span>
+
+        </div>
+
+        <div class="pricing">
+
+            <!-- Basic -->
+
+            <div class="card">
+
+                <div class="top-label">FOR INDIVIDUALS</div>
+
+                <div class="plan">Basic</div>
+
+                <p class="description">
+                    Everything you need to start your journey.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="basic">799</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="basicNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> 5 Active Projects</li>
+                    <li><span>✦</span> Basic Dashboard</li>
+                    <li><span>✦</span> 10 GB Cloud Storage</li>
+                    <li><span>✦</span> Email Support</li>
+                    <li><span>✦</span> Basic Reports</li>
+                </ul>
+
+                <button onclick="selectPlan('Basic')">
+                    Get Started →
+                </button>
+
+            </div>
+
+
+            <!-- Pro -->
+
+            <div class="card featured">
+
+                <div class="top-label">✦ MOST POPULAR</div>
+
+                <div class="plan">Professional</div>
+
+                <p class="description">
+                    Advanced tools for growing businesses and teams.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="pro">1599</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="proNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> Unlimited Projects</li>
+                    <li><span>✦</span> Advanced Dashboard</li>
+                    <li><span>✦</span> 100 GB Cloud Storage</li>
+                    <li><span>✦</span> Priority Support</li>
+                    <li><span>✦</span> Team Collaboration</li>
+                    <li><span>✦</span> Detailed Analytics</li>
+                </ul>
+
+                <button onclick="selectPlan('Professional')">
+                    Choose Professional →
+                </button>
+
+            </div>
+
+
+            <!-- Enterprise -->
+
+            <div class="card">
+
+                <div class="top-label">FOR LARGE TEAMS</div>
+
+                <div class="plan">Enterprise</div>
+
+                <p class="description">
+                    Complete solutions for advanced business needs.
+                </p>
+
+                <div class="price-area">
+                    <div class="price">
+                        ₹<span id="enterprise">3999</span>
+                        <small>/mo</small>
+                    </div>
+
+                    <div class="billing-note" id="enterpriseNote">
+                        Billed monthly
+                    </div>
+                </div>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li><span>✦</span> Unlimited Projects</li>
+                    <li><span>✦</span> Custom Dashboard</li>
+                    <li><span>✦</span> Unlimited Storage</li>
+                    <li><span>✦</span> 24/7 Premium Support</li>
+                    <li><span>✦</span> Advanced Security</li>
+                    <li><span>✦</span> Dedicated Manager</li>
+                </ul>
+
+                <button onclick="selectPlan('Enterprise')">
+                    Contact Sales →
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 NOVA SOFTWARE · Designed for better productivity.
+        </div>
+
+    </div>
+
+    <script>
+
+        let yearly = false;
+
+        function changeBilling() {
+
+            yearly = !yearly;
+
+            document.getElementById("toggle")
+                .classList.toggle("active", yearly);
+
+            if (yearly) {
+
+                document.getElementById("basic").textContent = "639";
+                document.getElementById("pro").textContent = "1,279";
+                document.getElementById("enterprise").textContent = "3,199";
+
+                document.getElementById("basicNote").textContent =
+                    "Billed annually · ₹7,668/year";
+
+                document.getElementById("proNote").textContent =
+                    "Billed annually · ₹15,348/year";
+
+                document.getElementById("enterpriseNote").textContent =
+                    "Billed annually · ₹38,388/year";
+
+            } else {
+
+                document.getElementById("basic").textContent = "799";
+                document.getElementById("pro").textContent = "1,599";
+                document.getElementById("enterprise").textContent = "3,999";
+
+                document.getElementById("basicNote").textContent =
+                    "Billed monthly";
+
+                document.getElementById("proNote").textContent =
+                    "Billed monthly";
+
+                document.getElementById("enterpriseNote").textContent =
+                    "Billed monthly";
+            }
+        }
+
+        function selectPlan(plan) {
+
+            alert("Thank you for choosing the " + plan + " plan!");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
