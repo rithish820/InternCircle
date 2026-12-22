@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        input {
+            padding: 14px;
+            width: 65%;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            padding: 14px 22px;
+            background: #00b4d8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0077b6;
+        }
+
+        #message {
+            margin: 15px;
+            color: #ffd166;
+        }
+
+        .weather-card,
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 22px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .weather-card img {
+            width: 100px;
+        }
+
+        .weather-card h2 {
+            font-size: 40px;
+            margin: 10px;
+        }
+
+        .forecast {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .forecast-card img {
+            width: 60px;
+        }
+
+        @media(max-width: 600px) {
+            .forecast {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌤 Weather Dashboard</h1>
+        <p>Check Real-Time Weather Anywhere</p>
+
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name...">
+
+            <button onclick="getWeather()">Search</button>
+        </div>
+
+        <p id="message"></p>
+
+        <div id="weather"></div>
+
+        <h2>5-Day Forecast</h2>
+
+        <div id="forecast" class="forecast"></div>
+
+    </div>
+
+    <script>
+
+        // ADD YOUR OPENWEATHER API KEY HERE
+        const API_KEY = "YOUR_API_KEY";
+
+        async function getWeather() {
+
+            const city = document.getElementById("cityInput").value.trim();
+
+            const message = document.getElementById("message");
+            const weatherDiv = document.getElementById("weather");
+            const forecastDiv = document.getElementById("forecast");
+
+            if (city === "") {
+                message.textContent = "Please enter a city name!";
+                return;
+            }
+
+            if (API_KEY === "YOUR_API_KEY") {
+                message.textContent = "Please add your OpenWeather API key!";
+                return;
+            }
+
+            message.textContent = "Loading weather...";
+            weatherDiv.innerHTML = "";
+            forecastDiv.innerHTML = "";
+
+            try {
+
+                // CURRENT WEATHER API
+                const weatherURL =
+                    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+
+                const response = await fetch(weatherURL);
+
+                if (!response.ok) {
+                    throw new Error("City not found or API error!");
+                }
+
+                const data = await response.json();
+
+                weatherDiv.innerHTML = `
+            <div class="weather-card">
+
+                <h2>${data.name}</h2>
+
+                <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
+
+                <h2>${Math.round(data.main.temp)}°C</h2>
+
+                <p>${data.weather[0].description}</p>
+
+                <p>Feels Like: ${Math.round(data.main.feels_like)}°C</p>
+
+                <p>Humidity: ${data.main.humidity}%</p>
+
+                <p>Wind Speed: ${data.wind.speed} m/s</p>
+
+            </div>
+        `;
+
+                // FIVE DAY FORECAST API
+                const forecastURL =
+                    `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+
+                const forecastResponse = await fetch(forecastURL);
+
+                if (!forecastResponse.ok) {
+                    throw new Error("Unable to load forecast!");
+                }
+
+                const forecastData = await forecastResponse.json();
+
+                const daily = forecastData.list.filter(item =>
+                    item.dt_txt.includes("12:00:00")
+                ).slice(0, 5);
+
+                daily.forEach(day => {
+
+                    const date = new Date(day.dt_txt);
+
+                    const card = document.createElement("div");
+
+                    card.className = "forecast-card";
+
+                    card.innerHTML = `
+                <h3>${date.toLocaleDateString("en-US", {
+                        weekday: "short"
+                    })}</h3>
+
+                <img src="https://openweathermap.org/img/wn/${day.weather[0].icon}@2x.png">
+
+                <p>${Math.round(day.main.temp)}°C</p>
+
+                <p>${day.weather[0].main}</p>
+            `;
+
+                    forecastDiv.appendChild(card);
+
+                });
+
+                message.textContent = "";
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                weatherDiv.innerHTML = "";
+                forecastDiv.innerHTML = "";
+
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
